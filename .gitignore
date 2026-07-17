@@ -1,0 +1,38 @@
+# Python
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Model outputs & logs (large binaries)
+outputs/checkpoints/
+outputs/logs/
+*.bin
+*.safetensors
+*.gguf
+*.onnx
+
+# Data caches
+.cache/
+*.cache
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Report artifacts
+report/figures/*.png
+report/figures/*.pdf
+
+# Evaluation outputs
+outputs/*.json

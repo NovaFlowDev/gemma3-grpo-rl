@@ -1,0 +1,42 @@
+# Requirements for Gemma 3 GRPO Reproduction
+# Pinning to versions known to support Gemma 3 and GRPOTrainer
+
+# Core DL framework
+torch>=2.5.0,<2.8.0
+
+# Hugging Face ecosystem
+transformers>=4.50.0
+datasets>=3.0.0
+accelerate>=1.2.0
+
+# Reinforcement Learning (TRL) — must include GRPOTrainer
+# Install from PyPI for stable release; use git+https for bleeding edge if needed
+trl>=0.21.0
+
+# Parameter-Efficient Fine-Tuning
+peft>=0.14.0
+
+# Quantization
+bitsandbytes>=0.45.0
+
+# Logging & metrics
+tensorboard
+wandb
+
+# Plotting & analysis
+matplotlib>=3.8.0
+seaborn>=0.13.0
+pandas>=2.0.0
+numpy>=1.26.0
+scipy>=1.12.0
+
+# Jupyter (optional inspection)
+notebook
+ipykernel
+
+# Math verification (optional; we use custom extraction for simplicity)
+# math-verify
+
+# Utilities
+tqdm
+colorama
