@@ -137,34 +137,7 @@ where `clip` uses the standard PPO clipping parameter `ε`.
 
 All GRPO mechanics are implemented by **`trl.GRPOTrainer`** and **`trl.GRPOConfig`** from the Hugging Face TRL library.
 
----
-
-## 🛠️ Hardware Requirements
-
-| Hardware | VRAM | Expected Behavior |
-|---|---|---|
-| NVIDIA GTX 1660 / 2060 | 6 GB | Use `num_generations=2`, very short `max_completion_length`, or CPU offloading |
-| NVIDIA RTX 3060 / 4060 | 8–12 GB | **Recommended**. `num_generations=4`, `max_completion_length=256`, QLoRA works smoothly |
-| NVIDIA RTX 4070 / 3090 | 16–24 GB | Can increase `num_generations=8` and train longer |
-| Apple Silicon (M1–M4) | Unified Memory | Use `device="mps"` and `load_in_8bit=True`; `num_generations=2` |
-| CPU-only | RAM | Possible but extremely slow; use `num_generations=2`, very small model |
-
----
-
-## 📚 Citations & Attributions
-
-### Open-Source Implementations Used
-
-| Component | Source | License | Role in This Project |
-|---|---|---|---|
-| **GRPO Algorithm & Trainer** | [Hugging Face TRL](https://github.com/huggingface/trl) | Apache 2.0 | `GRPOTrainer`, `GRPOConfig`, distributed training scaffolding, generation loop, reference-model KL tracking, advantage normalization, and logging. |
-| **Gemma 3 Model Weights & Tokenizer** | [Google / Hugging Face](https://huggingface.co/google/gemma-3-1b-it) | Gemma Terms | Base causal language model and chat template. |
-| **QLoRA / LoRA** | [Hugging Face PEFT](https://github.com/huggingface/peft) | Apache 2.0 | `LoraConfig`, `get_peft_model`, adapter merging, and quantization wrapper integration. |
-| **4-bit Quantization** | [bitsandbytes](https://github.com/bitsandbytes-foundation/bitsandbytes) | MIT | `BitsAndBytesConfig` for NF4/FP4 loading of Gemma 3. |
-| **Dataset** | [OpenAI GSM8K](https://huggingface.co/datasets/openai/gsm8k) | MIT | Grade-school math word problems with numerical ground-truth answers. |
-| **Deep Learning Framework** | [PyTorch](https://pytorch.org/) | BSD | Backend for TRL and Transformers. |
-| **Model Loading & Generation** | [Hugging Face Transformers](https://github.com/huggingface/transformers) | Apache 2.0 | `AutoModelForCausalLM`, `AutoTokenizer`, `BitsAndBytesConfig`, and generation utilities. |
-
+--- 
 ### Academic Papers
 
 1. **Shao, Z., et al. (2024).** *DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models.* arXiv:2402.03300. — **Introduces GRPO.**
